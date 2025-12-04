@@ -26,6 +26,8 @@ export const todoCollection = createCollection(
       const newItems = transaction.mutations.map((m) => m.modified)
       // console.log(`POST ${ne.title}`)
       console.log(`POST ${newItems[0].title} and ${newItems.length - 1} more`)
+      
+      return {refetch: false}
     },
     onUpdate: async ({ transaction }) => {
       const { original, modified } = transaction.mutations[0]
@@ -40,4 +42,11 @@ export const todoCollection = createCollection(
       console.log(`DELETE ${ids.join(', ')}`)
     },
   })
-)
+);
+`
+So how can we do this with real backend
+just need to do the CRUD operations with user auth token
+then backend needs to convert those crud into db calls, plus validate the auth token
+backend could either auto route based on what user you are, or can be part of request and validated that its allowed (more scalbale maybe for when we add sharing?)
+can store with sqlite, or for simpler can use KV with one key = one collection and always do the full fetching
+`
